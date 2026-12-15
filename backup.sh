@@ -54,7 +54,7 @@ for host in "${hosts[@]}"; do
         $SSH_COMMAND "sudo rm /backup/$user*.tar" 2>&1 | tee /dev/tty > "$log_file"
         rm -rf $TMP_PATH/"$user"*.tar
         
-        rclone move --transfers $UPLOAD_THREADS --size-only --ignore-checksum --no-check-certificate --progress --stats-unit bytes "$TMP_PATH" --include "/$user*.7z" "$DESTINATION/" 2>&1 | tee -a "$log_file" > /dev/tty
+        rclone move --transfers $UPLOAD_THREADS --size-only --ignore-checksum --no-check-certificate --progress --stats-unit bytes "$TMP_PATH" --include "$user*.7z" "$DESTINATION/" 2>&1 | tee -a "$log_file" > /dev/tty
         
         output=$(tail -n 10 "$log_file")
         rm "$log_file"
